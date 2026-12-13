@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "e74c973c-19a0-473c-8824-e28b9fd05c2a",
+    "name": "Pengujian REST API Perpustakaan",
+    "description": "Koleksi pengujian REST API Perpustakaan untuk latihan Pengembangan Sistem Backend. Sebelum menjalankan request POST yang memerlukan autentikasi, lakukan login melalui login.php, lalu isi variabel collection `token` dengan token terbaru. Header Authorization sudah menggunakan format Bearer {{token}}. Jangan membagikan token aktif.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60752571",
+    "_collection_link": "https://go.postman.co/collection/60752571-e74c973c-19a0-473c-8824-e28b9fd05c2a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - GET Semua Buku",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "abc123"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - GET Buku ID 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "abc123"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php?id=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request 03 – GET Tanpa API Key.",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request 04 – GET ID Tidak Ditemukan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "abc123"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php?id=999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "999"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - POST Tambah Buku",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"judul\": \"Buku Pengujian Postman\",\r\n    \"penulis\": \"Indra\",\r\n    \"tahun\": 2026\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 – POST Tanpa Token Bearer.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"judul\": \"Pengujian Tanpa Token\",\r\n    \"penulis\": \"Indra\",\r\n    \"tahun\": 2026\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - POST Judul Kosong",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"judul\": \"\",\r\n    \"penulis\": \"Indra\",\r\n    \"tahun\": 2026\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - POST Tahun Tidak Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"judul\": \"Pengujian Tahun\",\r\n    \"penulis\": \"Indra\",\r\n    \"tahun\": 26\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/Perkuliahan/api-perpustakaan/buku.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "Perkuliahan",
+            "api-perpustakaan",
+            "buku.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "secret"
+    }
+  ]
+}
